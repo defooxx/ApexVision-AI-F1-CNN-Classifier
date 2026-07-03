@@ -6,13 +6,13 @@ ApexVision AI is a Formula 1 image classification project built using a CNN-base
 - Mercedes
 - Red Bull Racing
 
-This project was adapted from the original CNN image classifier provided by the lecturer. The original project classified Barcelona football players, but this version was customized into a Formula 1 team classifier by changing the dataset, class labels, frontend design, and model configuration.
+This project was adapted from the original CNN image classifier provided by the lecturer. The original project classified Barcelona football players but this version was customized into a Formula 1 team classifier by changing the dataset, class labels, frontend design and model configuration.
 
 ---
 
 ## Project Overview
 
-The goal of this project is to classify Formula 1 team cars using image classification. The model learns visual patterns from car images such as color, livery, sponsor patterns, car shape, and overall appearance.
+The goal of this project is to classify Formula 1 team cars using image classification. The model learns visual patterns from car images such as color, livery, sponsor patterns, car shape and overall appearance.
 
 The final web application is called **ApexVision AI** and includes a Formula 1-themed frontend where users can train the model, view dataset image counts, monitor training progress and test predictions by uploading F1 car images.
 
@@ -54,7 +54,7 @@ dataset/
 ## Model Architecture
 The model uses a MobileNetV2-based transfer learning architecture.
 
-MobileNetV2 was used as the base model with pre-trained ImageNet weights. The base model was frozen, meaning its pre-trained feature extraction layers were reused while only the custom classification head was trained for this project.
+MobileNetV2 was used as the base model with pre-trained ImageNet weights. The base model was frozen which means its pre-trained feature extraction layers were reused while only the custom classification head was trained for this project.
 The architecture is:
 
 ```text
@@ -110,7 +110,7 @@ Softmax Classification
 
 ## Dataset Preparation
 
-A custom Formula 1 image dataset was created manually. The dataset contains images for Ferrari, Mercedes, and Red Bull Racing.
+A custom Formula 1 image dataset was created manually. The dataset contains images for Ferrari, Mercedes and Red Bull Racing.
 
 Images were selected based on the following rules:
 
@@ -130,14 +130,14 @@ The original frontend was redesigned into a Formula 1-themed dashboard.
 
 The new frontend includes:
 
-* ApexVision AI hero section
-* Ferrari, Mercedes, and Red Bull dataset cards
-* Image count display for each class
-* Training control panel
-* Live model telemetry
-* Accuracy/loss graph
-* Image upload prediction section
-* CNN feature map display section
+* ApexVision AI hero section.
+* Ferrari, Mercedes, and Red Bull dataset cards.
+* Image count display for each class.
+* Training control panel.
+* Live model telemetry.
+* Accuracy/loss graph.
+* Image upload prediction section.
+* CNN feature map display section.
 
 The frontend was changed for user interface improvement. The backend API workflow was kept the same.
 
@@ -164,20 +164,20 @@ redbull
 
 ## Overfitting Observation
 
-During training, the model achieved very high training accuracy, but the validation accuracy was lower. This indicates overfitting.
+During training, the model achieved very high training accuracy but the validation accuracy was lower. This indicates overfitting.
 
-Overfitting means the model learned the training images very well but did not generalize equally well to unseen images. This can happen because the dataset is small and Formula 1 cars can look visually similar due to similar shapes, tires, track backgrounds, sponsor patterns, and liveries.
+Overfitting means the model learned the training images very well but did not generalize equally well to unseen images. This can happen if the dataset is small and Formula 1 cars can look visually similar due to similar shapes, tires, track backgrounds, sponsor patterns and liveries.
 
-Another issue is that the model may rely heavily on color and livery patterns. For example, Ferrari is strongly associated with red, Mercedes with black/silver, and Red Bull with dark blue and red/yellow patterns. Because of this, the model may learn color shortcuts instead of deeper car-specific features.
+Another issue is that the model may rely heavily on color and livery patterns. For example, Ferrari is strongly associated with red, Mercedes with black/silver and Red Bull with dark blue and red/yellow patterns. Because of this, the model may learn color shortcuts instead of deeper car-specific features.
 
 To reduce overfitting, the following changes were made:
 
-* Reduced the Dense layer from 64 neurons to 32 neurons
-* Used Dropout with a rate of 0.5
-* Kept the dataset balanced as much as possible
-* Removed unclear or confusing images
-* Used fewer epochs after observing overfitting
-* Selected clearer car images for each class
+* Reduced the Dense layer from 64 neurons to 32 neurons.
+* Used Dropout with a rate of 0.5.
+* Kept the dataset balanced as much as possible.
+* Removed unclear or confusing images.
+* Used fewer epochs after observing overfitting.
+* Selected clearer car images for each class.
 
 ---
 
@@ -196,7 +196,7 @@ The results were:
 Average Validation Accuracy: 50.77%
 Standard Deviation: 4.54%
 
-The cross-validation result shows that the model is learning some patterns, but its generalization is still limited. Since random guessing for three classes is around 33.33%, the model performs better than random guessing, but the result also confirms that the model still suffers from overfitting and weak generalization.
+The cross-validation result shows that the model is learning some patterns but its generalization is still limited. Since random guessing for three classes is around 33.33%, the model performs better than random guessing but the result also confirms that the model still suffers from overfitting and weak generalization.
 
 ---
 ## Data Augmentation
