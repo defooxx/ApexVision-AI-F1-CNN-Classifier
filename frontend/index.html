@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexVision AI | Formula 1 CNN Classifier</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="track-bg"></div>
+
+    <div class="app-shell">
+
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-left">
+                <div class="brand-pill">
+                    <span class="live-dot"></span>
+                    TensorFlow CNN Project
+                </div>
+
+                <h1>ApexVision AI</h1>
+                <p class="subtitle">
+                    A Formula 1 team classifier built using a Convolutional Neural Network.
+                    Upload an F1 car image and let the model predict whether it belongs to
+                    Ferrari, Mercedes, or Red Bull Racing.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#training-zone" class="primary-link">
+                        <i class="fa-solid fa-bolt"></i>
+                        Train Model
+                    </a>
+                    <a href="#prediction-zone" class="secondary-link">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        Test Image
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="start-lights">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="status-card">
+                    <p>Model Status</p>
+                    <h2 id="model-status-badge">Model Untrained</h2>
+                    <small>Train with custom F1 images before testing.</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard">
+
+            <!-- DATASET -->
+            <section class="panel dataset-panel" id="dataset-zone">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Dataset garage</p>
+                        <h2>Training Images</h2>
+                    </div>
+                    <button class="ghost-btn" id="btn-download-dataset">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        Pull F1 Images
+                    </button>
+                </div>
+
+                <p class="helper-text">
+                    The original project used football player categories. This version uses three Formula 1 team classes.
+                    Add enough images for each class before training.
+                </p>
+
+                <div class="team-grid">
+
+                    <article class="team-card ferrari-card">
+                        <div class="team-top">
+                            <span class="team-badge">01</span>
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <h3>Ferrari</h3>
+                        <p>Scuderia Ferrari</p>
+                        <div class="image-count">
+                            <strong id="count-ferrari">0</strong>
+                            <span>images</span>
+                        </div>
+                        <label class="upload-chip" for="upload-ferrari">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Ferrari Image
+                        </label>
+                        <input type="file" id="upload-ferrari" accept="image/*" class="train-upload-input" data-player="ferrari">
+                    </article>
+
+                    <article class="team-card mercedes-card">
+                        <div class="team-top">
+                            <span class="team-badge">02</span>
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <h3>Mercedes</h3>
+                        <p>Mercedes-AMG Petronas</p>
+                        <div class="image-count">
+                            <strong id="count-mercedes">0</strong>
+                            <span>images</span>
+                        </div>
+                        <label class="upload-chip" for="upload-mercedes">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Mercedes Image
+                        </label>
+                        <input type="file" id="upload-mercedes" accept="image/*" class="train-upload-input" data-player="mercedes">
+                    </article>
+
+                    <article class="team-card redbull-card">
+                        <div class="team-top">
+                            <span class="team-badge">03</span>
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <h3>Red Bull</h3>
+                        <p>Oracle Red Bull Racing</p>
+                        <div class="image-count">
+                            <strong id="count-redbull">0</strong>
+                            <span>images</span>
+                        </div>
+                        <label class="upload-chip" for="upload-redbull">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Red Bull Image
+                        </label>
+                        <input type="file" id="upload-redbull" accept="image/*" class="train-upload-input" data-player="redbull">
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- TRAINING -->
+            <section class="panel training-panel" id="training-zone">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Model garage</p>
+                        <h2>Train CNN</h2>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <label>
+                        Epochs
+                        <input type="number" id="epochs" value="20" min="1" max="100">
+                    </label>
+
+                    <label>
+                        Batch Size
+                        <input type="number" id="batch_size" value="4" min="1" max="32">
+                    </label>
+
+                    <label>
+                        Learning Rate
+                        <select id="lr">
+                            <option value="0.01">0.01 Fast</option>
+                            <option value="0.001" selected>0.001 Recommended</option>
+                            <option value="0.0001">0.0001 Slow</option>
+                        </select>
+                    </label>
+                </div>
+
+                <button class="train-btn" id="btn-train-model">
+                    <i class="fa-solid fa-gears"></i>
+                    Train Convolutional Neural Network
+                </button>
+
+                <div class="telemetry" id="training-console">
+                    <div class="status-line">
+                        <span class="pulse" id="status-pulse-dot"></span>
+                        <span id="training-status-text">Status: Idle</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="training-progress-fill"></div>
+                    </div>
+
+                    <div class="metrics">
+                        <div>
+                            <span>Epoch</span>
+                            <strong id="metric-epoch">—</strong>
+                        </div>
+                        <div>
+                            <span>Loss</span>
+                            <strong id="metric-loss">—</strong>
+                        </div>
+                        <div>
+                            <span>Accuracy</span>
+                            <strong id="metric-accuracy">—</strong>
+                        </div>
+                        <div>
+                            <span>Val Acc</span>
+                            <strong id="metric-val-acc">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <canvas id="trainingChart"></canvas>
+                </div>
+            </section>
+
+            <!-- PREDICTION -->
+            <section class="panel prediction-panel" id="prediction-zone">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Race prediction bay</p>
+                        <h2>Test F1 Image</h2>
+                    </div>
+                </div>
+
+                <div class="drop-zone" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag & drop an F1 car image here, or <span>browse</span></p>
+                    <input type="file" id="test-image-upload" accept="image/*" hidden>
+                    <img id="preview-img" class="preview-img" alt="Preview">
+                </div>
+
+                <div class="url-row">
+                    <input type="text" id="test-image-url" placeholder="Or paste image URL...">
+                    <button class="ghost-btn" id="btn-load-url">
+                        Load URL
+                    </button>
+                </div>
+
+                <div class="prediction-results" id="prediction-results">
+                    <h3>Inference Results</h3>
+                    <div id="results-list">
+                        <p class="placeholder-text">Upload an F1 car image to see predictions.</p>
+                    </div>
+                </div>
+
+                <div class="activation-maps-section" id="activation-maps-section">
+                    <h3>
+                        <i class="fa-solid fa-microchip"></i>
+                        First Layer CNN Feature Maps
+                    </h3>
+                    <p class="helper-text">
+                        These maps show what early convolution filters notice from the image, such as edges, color regions, and texture patterns.
+                    </p>
+                    <div class="activation-grid" id="activation-grid">
+                        <div class="placeholder-maps">
+                            <i class="fa-solid fa-microscope"></i>
+                            <p>Feature maps will appear after prediction.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>Built with TensorFlow, Python FastAPI, and a custom Formula 1 image dataset.</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

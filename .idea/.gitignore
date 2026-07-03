@@ -1,0 +1,20 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+
+.DS_Store
+__pycache__/
+*.pyc
+
+backend/__pycache__/
+backend/training_status.json
+backend/player_cnn.keras
+
+.env
+venv/
+.venv/
